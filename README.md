@@ -1,10 +1,14 @@
-<p align="center"><img src="assets/rokavanta-logo.png" width="108" alt="Rokavanta knight logo"></p>
+<p align="center"><img src="assets/rokavanta-logo.png" width="128" height="128" alt="Rokavanta knight logo"></p>
 
 <h1 align="center">Rokavanta</h1>
 
-<p align="center">A chess engine I built from scratch in Go to see how far I could get with my own move generator, search, and evaluation.</p>
+<p align="center"><strong>A UCI chess engine built from scratch in Go.</strong></p>
 
-Rokavanta started as an experiment. I wanted a standalone engine I could play against in En Croissant and use to see how a change to search or evaluation affects an actual game. The engine speaks UCI and can play standard chess, analyze positions, or run in engine matches.
+<p align="center"><a href="#play-on-windows">Download</a> · <a href="#version-history">Version history</a> · <a href="#build-and-test">Build from source</a></p>
+
+Rokavanta is my experiment in building a chess engine from legal move generation through to search and evaluation. Import it into En Croissant to play a game, analyze a position, or run an engine match. The Windows build runs as a single executable.
+
+**Current version** 1.2 · **Estimated strength** ~1700 Elo, a provisional midrange estimate. Playing strength varies by time control, hardware, and opponent pool. The estimate has yet to be validated by a rated match series.
 
 ## Play on Windows
 
@@ -15,6 +19,15 @@ Rokavanta started as an experiment. I wanted a standalone engine I could play ag
 
 For an engine match without a chess clock, choose a finite search setting for both engines. To use the project icon in En Croissant, select the [PNG](assets/rokavanta-logo.png) from the engine's settings.
 
+## Version history
+
+| Version | Changes | Windows build |
+| --- | --- | --- |
+| **1.2** | Evaluates king shelter, open files near the king, and advancing enemy pawns. | [Download 1.2](Rokavanta-1.2.exe) |
+| 1.1 | Added a shared transposition table, parallel search, MultiPV, and configurable UCI search options. | [Download 1.1](Rokavanta-1.1.exe) |
+| 1.0.1 | Improved UCI compatibility for castling input and book replies. | |
+| 1.0 | First playable build with move generation, evaluation, search, and an optional opening book. | |
+
 ## What's inside
 
 - **Move generation** uses a 0x88 board and handles castling, en passant, promotion, checkmate, and stalemate. The search also accounts for repetition, insufficient material, and the fifty-move rule.
@@ -24,7 +37,7 @@ For an engine match without a chess clock, choose a finite search setting for bo
 
 ## Build and test
 
-Go 1.22 or later. The engine uses the Go standard library.
+Requires Go 1.22 or later. Run these commands from the repository root. The engine uses the Go standard library.
 
 ```powershell
 go test ./...
@@ -58,4 +71,4 @@ quit
 | `Clear Hash` | Button | Drop the search cache before the next search |
 | `Opening Book` | Off | Use the built-in repertoire in timed play with one variation |
 
-The test suite covers reference perft positions, mate detection, repetition, position hashing, king shelter, opening transpositions, and UCI sessions. Rokavanta 1.2 does not yet have a measured Elo.
+The test suite covers reference perft positions, mate detection, repetition, position hashing, king shelter, opening transpositions, and UCI sessions.
