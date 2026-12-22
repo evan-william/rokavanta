@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/rokavanta-logo.png" width="128" height="128" alt="Rokavanta knight logo"></p>
+<p align="center"><img src="assets/rokavanta-knight.png" width="128" height="128" alt="Rokavanta knight logo"></p>
 
 <h1 align="center">Rokavanta</h1>
 
@@ -17,7 +17,7 @@ Rokavanta is my experiment in building a chess engine from legal move generation
 3. Set **Search Settings → Time** to **3,000 ms** for a casual game. Use **Infinite** for analysis you want to stop manually.
 4. Open **Play Chess**, choose **Human** on one side and **Rokavanta** on the other, then start the game.
 
-For an engine match without a chess clock, choose a finite search setting for both engines. To use the project icon in En Croissant, select the [PNG](assets/rokavanta-logo.png) from the engine's settings.
+For an engine match without a chess clock, choose a finite search setting for both engines. To use the project icon in En Croissant, select the [Rokavanta icon](assets/rokavanta-knight.png) from the engine's settings.
 
 ## Version history
 
