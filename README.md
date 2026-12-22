@@ -8,7 +8,7 @@
 
 Rokavanta is my experiment in building a chess engine from legal move generation through to search and evaluation. Import it into En Croissant to play a game, analyze a position, or run an engine match. The Windows build runs as a single executable.
 
-**Current version** 1.2 · **Estimated strength** ~1700 Elo, a provisional midrange estimate. Playing strength varies by time control, hardware, and opponent pool. The estimate has yet to be validated by a rated match series.
+**Current version** 1.2 · **Estimated strength** ~2225 Elo, a provisional midrange estimate. Playing strength varies by time control, hardware, and opponent pool. The estimate has yet to be validated by a rated match series.
 
 ## Play on Windows
 
