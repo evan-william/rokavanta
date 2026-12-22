@@ -1,0 +1,6 @@
+# Local and historical Windows builds
+/*.exe
+!/Rokavanta-1.2.exe
+/*.exe~
+/Rokavanta.png
+/Rokavanta-icon.png
