@@ -106,6 +106,29 @@ func TestKingShelter(t *testing.T) {
 	}
 }
 
+func TestKnightVariationRewardsSafeOutpostsAndForks(t *testing.T) {
+	square := parseSquare("d5")
+	var ranks [2][8]uint8
+	ranks[0][2] = 1 << 3
+	outpost, err := parseFEN("4k3/8/8/3N4/2P5/8/8/4K3 w - - 0 1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	fork, err := parseFEN("4k3/2r5/5q2/3N4/2P5/8/8/4K3 w - - 0 1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	base := knightActivity(&outpost, square, 1, &ranks)
+	if bonus := knightActivity(&fork, square, 1, &ranks); base <= 4 || bonus <= base {
+		t.Fatalf("expected a safe fork to improve the outpost bonus: outpost %d, fork %d", base, bonus)
+	}
+	fork.replace(parseSquare("e6"), -pawn)
+	ranks[1][4] = 1 << 5
+	if bonus := knightActivity(&fork, square, 1, &ranks); bonus != 0 {
+		t.Fatalf("a pawn can take the forking knight, got a bonus of %d", bonus)
+	}
+}
+
 func TestRepetition(t *testing.T) {
 	p, history, err := readPosition(strings.Fields("startpos moves g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1 f6g8"))
 	if err != nil {

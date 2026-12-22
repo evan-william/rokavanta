@@ -44,6 +44,14 @@ go test ./...
 go build -trimpath -o Rokavanta-1.2.exe .
 ```
 
+### Knight Variation
+
+Knight Variation uses the same search and move generator. Its evaluation gives a small bonus to protected knight outposts and safe forks, and the search takes a closer look at quiet moves that fork valuable pieces. Import the resulting executable as a separate local engine in En Croissant.
+
+```powershell
+go build -trimpath -ldflags "-X main.engineEdition=knight" -o Rokavanta-Knight-Variation-1.2.exe .
+```
+
 To talk to the engine directly, launch it in a terminal.
 
 ```powershell

@@ -56,6 +56,8 @@ func evaluate(p *position) int {
 	var rooks [2][8]int
 	var attackingMaterial [2]int
 	var bishops [2]int
+	var knightSquares [2][16]int
+	var knightCount [2]int
 	for square, piece := range p.cells {
 		if piece == 0 {
 			continue
@@ -82,6 +84,10 @@ func evaluate(p *position) int {
 			attackingMaterial[color]++
 			mg += 5*center - 24
 			eg += 3*center - 18
+			if knightVariation && knightCount[color] < len(knightSquares[color]) {
+				knightSquares[color][knightCount[color]] = square
+				knightCount[color]++
+			}
 		case bishop:
 			phase++
 			attackingMaterial[color]++
@@ -158,7 +164,18 @@ func evaluate(p *position) int {
 		}
 	}
 	phase = min(phase, 24)
-	return int(p.side)*(middle*phase+ending*(24-phase))/24 + 9
+	score := (middle*phase + ending*(24-phase)) / 24
+	if knightVariation {
+		for color, squares := range knightSquares {
+			side := int8(1 - 2*color)
+			bonus := 0
+			for _, square := range squares[:knightCount[color]] {
+				bonus += knightActivity(p, square, side, &pawnRanks)
+			}
+			score += int(side) * min(40, bonus)
+		}
+	}
+	return int(p.side)*score + 9
 }
 
 func kingShelter(square, color int, pawns *[2][8]uint8, rooks *[2][8]int) int {
@@ -372,7 +389,8 @@ func (s *searcher) negamax(p position, depth, ply, alpha, beta int, root []move,
 		} else {
 			reduction := 0
 			if depth >= 3 && ply > 0 && index >= 3 && quiet && !checked &&
-				m != s.killers[ply][0] && !child.inCheck(child.side) {
+				m != s.killers[ply][0] && !child.inCheck(child.side) &&
+				!(knightVariation && p.cells[m.from] == p.side*knight && knightFork(&child, m.to, p.side)) {
 				reduction = 1
 				if !pvNode && depth >= 5 && index >= 8 {
 					reduction++

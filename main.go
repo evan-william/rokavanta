@@ -49,7 +49,7 @@ func runUCI(input io.Reader, output io.Writer) {
 		}
 		switch args[0] {
 		case "uci":
-			send("id name Rokavanta 1.2")
+			send("id name %s", engineName())
 			send("id author Rokavanta contributors")
 			send("option name Opening Book type check default false")
 			send("option name Hash type spin default 16 min 1 max 256")
