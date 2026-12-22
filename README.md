@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/rokavanta-knight.png" width="128" height="128" alt="Rokavanta knight logo"></p>
+<p align="center"><img src="assets/rokavanta-knight-board.png" width="128" height="128" alt="Rokavanta knight on a chessboard"></p>
 
 <h1 align="center">Rokavanta</h1>
 
@@ -17,7 +17,7 @@ Rokavanta is my experiment in building a chess engine from legal move generation
 3. Set **Search Settings → Time** to **3,000 ms** for a casual game. Use **Infinite** for analysis you want to stop manually.
 4. Open **Play Chess**, choose **Human** on one side and **Rokavanta** on the other, then start the game.
 
-For an engine match without a chess clock, choose a finite search setting for both engines. To use the project icon in En Croissant, select the [Rokavanta icon](assets/rokavanta-knight.png) from the engine's settings.
+For an engine match without a chess clock, choose a finite search setting for both engines. To use the project icon in En Croissant, select the [Rokavanta icon](assets/rokavanta-knight-board.png) from the engine's settings.
 
 ## Version history
 
@@ -72,3 +72,7 @@ quit
 | `Opening Book` | Off | Use the built-in repertoire in timed play with one variation |
 
 The test suite covers reference perft positions, mate detection, repetition, position hashing, king shelter, opening transpositions, and UCI sessions.
+
+## License
+
+Rokavanta's source code is available under the [MIT License](LICENSE).
