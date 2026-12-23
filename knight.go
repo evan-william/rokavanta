@@ -7,7 +7,7 @@ var knightVariation = engineEdition == "knight"
 
 func engineName() string {
 	if knightVariation {
-		return "Rokavanta Knight Variation 1.2.1"
+		return "Rokavanta Knight Variation 1.2"
 	}
 	return "Rokavanta 1.2"
 }

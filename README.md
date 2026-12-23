@@ -46,12 +46,12 @@ go build -trimpath -o Rokavanta-1.2.exe .
 
 ### Knight Variation
 
-[Download Knight Variation 1.2.1](https://github.com/evan-william/rokavanta/releases/tag/v1.2.1-knight) and import it as a separate local engine. It values keeping knights early, protected outposts, and forks. In timed play, it can promote to a knight if search confirms a decisive lead remains. It keeps the regular promotion choice when it finds a forced mate.
+[Download Knight Variation 1.2](https://github.com/evan-william/rokavanta/releases/tag/v1.2-knight) and import it as a separate local engine. It values keeping knights early, protected outposts, and forks. In timed play, it can promote to a knight if search confirms a decisive lead remains. It keeps the regular promotion choice when it finds a forced mate.
 
 In En Croissant's Analysis panel, drag Knight Variation into one of the first four engine slots to see its arrows.
 
 ```powershell
-go build -trimpath -ldflags "-X main.engineEdition=knight" -o Rokavanta-Knight-Variation-1.2.1.exe .
+go build -trimpath -ldflags "-X main.engineEdition=knight" -o Rokavanta-Knight-Variation-1.2.exe .
 ```
 
 To talk to the engine directly, launch it in a terminal.
