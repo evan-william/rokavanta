@@ -129,6 +129,44 @@ func TestKnightVariationRewardsSafeOutpostsAndForks(t *testing.T) {
 	}
 }
 
+func TestKnightArmyKeepsDecisiveAdvantage(t *testing.T) {
+	previous := knightVariation
+	knightVariation = true
+	t.Cleanup(func() { knightVariation = previous })
+	cases := []struct {
+		name, fen string
+		timed     bool
+		want      int8
+	}{
+		{"crushing lead", "5b1r/P3k1pp/8/8/5N2/2NQ4/1K6/6R1 w - - 0 1", true, knight},
+		{"smaller lead", "5b1r/P3k3/8/8/8/8/1K6/6R1 w - - 0 1", true, queen},
+		{"analysis without a clock", "5b1r/P3k1pp/8/8/5N2/2NQ4/1K6/6R1 w - - 0 1", false, queen},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			p, err := parseFEN(tc.fen)
+			if err != nil {
+				t.Fatal(err)
+			}
+			queenMove, queenOK := p.findMove("a7a8q")
+			knightMove, knightOK := p.findMove("a7a8n")
+			if !queenOK || !knightOK {
+				t.Fatal("expected both promotions to be legal")
+			}
+			limits := searchLimits{depth: 4, timedPlay: tc.timed, rootMoves: []move{queenMove, knightMove}}
+			lastPV := move{}
+			best := chooseMove(context.Background(), p, nil, limits, func(info searchInfo) {
+				if len(info.pv) > 0 {
+					lastPV = info.pv[0]
+				}
+			})
+			if best.promote != tc.want || best != lastPV {
+				t.Fatalf("got %s and PV %s, want promotion to %c", best, lastPV, " pnbrqk"[tc.want])
+			}
+		})
+	}
+}
+
 func TestRepetition(t *testing.T) {
 	p, history, err := readPosition(strings.Fields("startpos moves g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1 f6g8"))
 	if err != nil {

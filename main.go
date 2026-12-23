@@ -274,6 +274,7 @@ func readLimits(p *position, args []string, moveOverhead int) (searchLimits, err
 	const maxClock = uint64(24 * time.Hour / time.Millisecond)
 	if fixed, ok := values["movetime"]; ok {
 		limits.budget = time.Duration(max(1, min(fixed, maxClock))) * time.Millisecond
+		limits.timedPlay = limits.nodes == 0 && !limits.mate
 		return limits, nil
 	}
 	clockKey, incrementKey := "wtime", "winc"
@@ -291,6 +292,7 @@ func readLimits(p *position, args []string, moveOverhead int) (searchLimits, err
 		usable := max(1, remaining-reserve)
 		budget := min(usable, max(1, usable/moves+increment*3/4))
 		limits.budget = time.Duration(budget) * time.Millisecond
+		limits.timedPlay = limits.nodes == 0 && !limits.mate
 	} else if values["depth"] == 0 && values["mate"] == 0 && limits.nodes == 0 {
 		limits.budget = time.Second
 	}

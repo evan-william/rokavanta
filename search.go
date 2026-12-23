@@ -21,6 +21,7 @@ type searchLimits struct {
 	budget    time.Duration
 	rootMoves []move
 	infinite  bool
+	timedPlay bool
 	mate      bool
 	threads   int
 	multiPV   int
@@ -172,7 +173,10 @@ func evaluate(p *position) int {
 			for _, square := range squares[:knightCount[color]] {
 				bonus += knightActivity(p, square, side, &pawnRanks)
 			}
-			score += int(side) * min(40, bonus)
+			// Hold on to the original knights while the board is still crowded.
+			// Fade the extra material preference as the game enters the ending.
+			keep := knightCount[color] * phase * 22 / 24
+			score += int(side) * (keep + min(60, bonus))
 		}
 	}
 	return int(p.side)*score + 9
@@ -497,6 +501,7 @@ func chooseMove(ctx context.Context, p position, history []position, limits sear
 	}
 	s := newSearcher(ctx, limits, history, &nodes)
 	best := root[0]
+	searchBest := best
 	completedDepth := false
 	width := min(max(1, limits.multiPV), 8, len(root))
 	var candidates [256]move
@@ -525,7 +530,7 @@ func chooseMove(ctx context.Context, p position, history []position, limits sear
 		for index := 0; index < width; index++ {
 			preferred := move{}
 			if index == 0 {
-				preferred = best
+				preferred = searchBest
 			}
 			score := s.negamax(p, depth, 0, -mateScore, mateScore, remaining, preferred)
 			if s.stopped {
@@ -544,7 +549,26 @@ func chooseMove(ctx context.Context, p position, history []position, limits sear
 		if s.stopped {
 			break
 		}
-		best = lines[0].pv[0]
+		searchBest = lines[0].pv[0]
+		priorBest := best
+		best = searchBest
+		if knightVariation && limits.timedPlay && width == 1 && depth >= 4 {
+			primary := lines[0]
+			if candidate, ok := knightUnderpromotion(&p, best, primary.score, root); ok {
+				// The alternative must retain a decisive advantage at this depth.
+				floor := max(900, primary.score-750)
+				score := s.negamax(p, depth, 0, floor-1, mateScore, []move{candidate}, candidate)
+				if !s.stopped && score >= floor {
+					best = candidate
+					line := variations[0][:s.pvEnd[0]]
+					copy(line, s.pv[0][:s.pvEnd[0]])
+					lines[0] = searchInfo{depth: depth, score: score, pv: line, rank: 1}
+				} else if s.stopped && priorBest == candidate {
+					best = priorBest
+					break
+				}
+			}
+		}
 		completedDepth = true
 		for index, line := range lines[:width] {
 			pv := publishedPV[index][:len(line.pv)]
@@ -553,6 +577,9 @@ func chooseMove(ctx context.Context, p position, history []position, limits sear
 			published[index] = line
 		}
 		publish()
+		if s.stopped {
+			break
+		}
 		if limits.mate && abs(lines[0].score) >= mateScore-maxPly {
 			break
 		}
